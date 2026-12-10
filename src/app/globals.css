@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-ps-primary: var(--ps-primary);
+  --color-ps-primary-hover: var(--ps-primary-hover);
+  --color-ps-green: var(--ps-green);
+  --color-ps-navy: var(--ps-navy);
+  --color-ps-cloud: var(--ps-cloud);
+  --color-ps-surface: var(--ps-surface);
+  --color-ps-subtle: var(--ps-subtle);
+  --color-ps-hover: var(--ps-hover);
+  --color-ps-neutral-tint: var(--ps-neutral-tint);
+  --color-ps-border: var(--ps-border);
+  --color-ps-divider: var(--ps-divider);
+  --color-ps-outline: var(--ps-outline);
+  --color-ps-text: var(--ps-text);
+  --color-ps-muted: var(--ps-muted);
+  --color-ps-dim: var(--ps-dim);
+  --color-ps-link: var(--ps-link);
+  --color-ps-info-tint: var(--ps-info-tint);
+  --color-ps-info-hover: var(--ps-info-hover);
+  --color-ps-info-border: var(--ps-info-border);
+  --color-ps-navy-tint: var(--ps-navy-tint);
+  --color-ps-success: var(--ps-success);
+  --color-ps-success-tint: var(--ps-success-tint);
+  --color-ps-success-border: var(--ps-success-border);
+  --color-ps-warning: var(--ps-warning);
+  --color-ps-warning-tint: var(--ps-warning-tint);
+  --color-ps-warning-hover: var(--ps-warning-hover);
+  --color-ps-warning-border: var(--ps-warning-border);
+  --color-ps-danger-text: var(--ps-danger-text);
+  --color-ps-danger-tint: var(--ps-danger-tint);
+  --color-ps-danger-border: var(--ps-danger-border);
+  --color-ps-indigo-text: var(--ps-indigo-text);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --ps-primary: #1668E3;
+  --ps-primary-hover: #1053BA;
+  --ps-green: #23A455;
+  --ps-navy: #0F1E36;
+
+  --ps-cloud: #F5F7FA;
+  --ps-surface: #FFFFFF;
+  --ps-subtle: #F8FAFC;
+  --ps-hover: #F0F6FF;
+  --ps-neutral-tint: #E2E8F0;
+  --ps-border: #DCE4EE;
+  --ps-divider: #E9EEF5;
+  --ps-outline: #CBD5E1;
+  --ps-text: #14171F;
+  --ps-muted: #4B5563;
+  --ps-dim: #6B7280;
+  --ps-link: #1668E3;
+  --ps-info-tint: #EFF6FF;
+  --ps-info-hover: #DBEAFE;
+  --ps-info-border: #BFDBFE;
+  --ps-navy-tint: #0F1E36;
+  --ps-success: #15803D;
+  --ps-success-tint: #ECFDF3;
+  --ps-success-border: #BBF7D0;
+  --ps-warning: #B45309;
+  --ps-warning-tint: #FFFBEB;
+  --ps-warning-hover: #FEF3C7;
+  --ps-warning-border: #FDE68A;
+  --ps-danger-text: #DC2626;
+  --ps-danger-tint: #FEF2F2;
+  --ps-danger-border: #FECACA;
+  --ps-indigo-text: #4F46E5;
+  --ps-scrollbar: #CBD5E1;
+  --ps-scrollbar-hover: #94A3B8;
+  --ps-chart-teachers: #0F1E36;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ps-primary: #3B82F6;
+  --ps-primary-hover: #2563EB;
+  --ps-green: #22C55E;
+  --ps-navy: #0B1526;
+
+  --ps-cloud: #0B1320;
+  --ps-surface: #111C2E;
+  --ps-subtle: #16243A;
+  --ps-hover: #1C2E4A;
+  --ps-neutral-tint: #253854;
+  --ps-border: #263854;
+  --ps-divider: #1E2E47;
+  --ps-outline: #3B5275;
+  --ps-text: #EDF2F8;
+  --ps-muted: #A3B4C9;
+  --ps-dim: #7F93AD;
+  --ps-link: #60A5FA;
+  --ps-info-tint: #142847;
+  --ps-info-hover: #1B365E;
+  --ps-info-border: #274C82;
+  --ps-navy-tint: #60A5FA;
+  --ps-success: #4ADE80;
+  --ps-success-tint: #0E2F1E;
+  --ps-success-border: #1C5C3A;
+  --ps-warning: #FBBF24;
+  --ps-warning-tint: #33250E;
+  --ps-warning-hover: #453314;
+  --ps-warning-border: #6E511E;
+  --ps-danger-text: #F87171;
+  --ps-danger-tint: #36171C;
+  --ps-danger-border: #6E2933;
+  --ps-indigo-text: #A5B4FC;
+  --ps-scrollbar: #334866;
+  --ps-scrollbar-hover: #4B668E;
+  --ps-chart-teachers: #60A5FA;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ps-cloud);
+  color: var(--ps-text);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ps-scrollbar);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ps-scrollbar-hover);
+}
