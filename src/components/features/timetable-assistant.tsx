@@ -6,7 +6,7 @@ import { ArrowRight, Bot, MessageCircle, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/contexts/language-context";
-import { askTimetable, type TimetableRange, type TimetableReply, type TimetableRequest } from "@/services/assistant.service";
+import { askAssistant, type TimetableRange, type AssistantReply, type AssistantRequest } from "@/services/assistant.service";
 
 const SHORTCUTS = {
   today: "Hôm nay",
@@ -15,24 +15,24 @@ const SHORTCUTS = {
 } satisfies Record<TimetableRange, string>;
 
 interface Exchange {
-  request: TimetableRequest;
-  reply?: TimetableReply;
+  request: AssistantRequest;
+  reply?: AssistantReply;
 }
 
-function ScheduleReply({ reply, timetableHref, close }: {
-  reply: TimetableReply;
+function AssistantResponse({ reply, timetableHref, close }: {
+  reply: AssistantReply;
   timetableHref: string;
   close: () => void;
 }) {
   const { locale, t } = useLanguage();
 
   switch (reply.code) {
-    case "unsupported":
-      return <p>{t("Bạn có thể hỏi về thời khóa biểu của mình theo ngày hoặc theo tuần.")}</p>;
+    case "answer":
+      return <p className="whitespace-pre-wrap">{reply.message}</p>;
     case "assistant_unavailable":
       return <p>{t("Trợ lý AI đang bận hoặc chưa sẵn sàng. Bạn vẫn có thể dùng các nút tra cứu nhanh.")}</p>;
     case "request_failed":
-      return <p>{t("Không thể tải thời khóa biểu. Vui lòng thử lại.")}</p>;
+      return <p>{t("Không thể nhận phản hồi. Vui lòng thử lại.")}</p>;
   }
 
   const formatter = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", {
@@ -105,10 +105,10 @@ export function TimetableAssistant({ role }: { role: "teacher" | "student" }) {
 
   const close = () => setOpen(false);
 
-  async function submit(request: TimetableRequest, retry = false) {
+  async function submit(request: AssistantRequest, retry = false) {
     if (pending) return;
     setExchanges((previous) => [...(retry ? previous.slice(0, -1) : previous), { request }]);
-    const reply = await askTimetable(request);
+    const reply = await askAssistant(request);
     setExchanges((previous) => [...previous.slice(0, -1), { request, reply }]);
   }
 
@@ -135,10 +135,10 @@ export function TimetableAssistant({ role }: { role: "teacher" | "student" }) {
               </span>
               <div className="min-w-0">
                 <h2 id="timetable-assistant-title" className="truncate text-sm font-bold">
-                  {t("Trợ lý học vụ")}
+                  {t("Trợ lý học tập")}
                 </h2>
                 <p className="truncate text-xs text-white/80">
-                  {t("Tra cứu thời khóa biểu của bạn")}
+                  {t("Hỏi bài và tra cứu thời khóa biểu")}
                 </p>
               </div>
             </div>
@@ -160,12 +160,12 @@ export function TimetableAssistant({ role }: { role: "teacher" | "student" }) {
             {exchanges.length === 0 && (
               <div className="rounded-2xl rounded-tl-sm border border-ps-border bg-ps-surface px-3.5 py-3 text-ps-muted shadow-2xs">
                 <p className="font-medium text-ps-text">
-                  {t("Tra cứu thời khóa biểu của bạn")}
+                  {t("Hỏi bài và tra cứu thời khóa biểu")}
                 </p>
                 <p className="mt-1 text-xs">
                   {role === "teacher"
-                    ? t("Ví dụ: Tuần này tôi dạy lớp nào?")
-                    : t("Ví dụ: Ngày mai em học môn gì?")}
+                    ? t("Ví dụ: Gợi ý hoạt động dạy phân số.")
+                    : t("Ví dụ: Giải thích cách cộng hai phân số.")}
                 </p>
               </div>
             )}
@@ -176,9 +176,9 @@ export function TimetableAssistant({ role }: { role: "teacher" | "student" }) {
                 </p>
                 <div className="w-fit max-w-[92%] min-w-0 rounded-2xl rounded-tl-sm border border-ps-border bg-ps-surface px-3.5 py-2.5 shadow-2xs leading-relaxed break-words wrap-anywhere">
                   {reply ? (
-                    <ScheduleReply reply={reply} timetableHref={`/${role}/timetable`} close={close} />
+                    <AssistantResponse reply={reply} timetableHref={`/${role}/timetable`} close={close} />
                   ) : (
-                    <span className="text-ps-muted">{t("Đang tra cứu…")}</span>
+                    <span className="text-ps-muted">{t("Đang xử lý câu hỏi…")}</span>
                   )}
                   {index === exchanges.length - 1 &&
                     (reply?.code === "assistant_unavailable" || reply?.code === "request_failed") && (
@@ -211,9 +211,9 @@ export function TimetableAssistant({ role }: { role: "teacher" | "student" }) {
                 ref={inputRef}
                 value={question}
                 onChange={(event) => setQuestion(event.target.value)}
-                maxLength={300}
-                aria-label={t("Hỏi về thời khóa biểu")}
-                placeholder={t("Hỏi về thời khóa biểu")}
+                maxLength={2000}
+                aria-label={t("Nhập câu hỏi của bạn")}
+                placeholder={t("Nhập câu hỏi của bạn")}
                 className="min-w-0"
               />
               <Button
@@ -232,7 +232,7 @@ export function TimetableAssistant({ role }: { role: "teacher" | "student" }) {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        aria-label={t("Trợ lý học vụ")}
+        aria-label={t("Trợ lý học tập")}
         aria-expanded={open}
         className="fixed right-4 bottom-5 z-50 inline-flex items-center gap-2 rounded-full bg-[#1668E3] px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(22,104,227,0.42)] transition-all hover:bg-[#1053BA] active:scale-[0.98] cursor-pointer sm:right-6"
       >
@@ -241,7 +241,7 @@ export function TimetableAssistant({ role }: { role: "teacher" | "student" }) {
         ) : (
           <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
         )}
-        <span className="whitespace-nowrap">{t("Trợ lý học vụ")}</span>
+        <span className="whitespace-nowrap">{t("Trợ lý học tập")}</span>
       </button>
     </>
   );
