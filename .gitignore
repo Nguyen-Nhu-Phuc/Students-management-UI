@@ -7,6 +7,8 @@
 /.next/
 /.next-dev/
 /out/
+/.open-next/
+/.wrangler/
 
 # production
 /build

@@ -16,6 +16,20 @@ Giao diện quản lý học sinh xây dựng bằng **Next.js 15 (App Router) +
    ```
    Truy cập: **http://localhost:3001**
 
+## Triển khai frontend lên Cloudflare Workers
+
+Worker `schools` dùng địa chỉ `https://schools.<subdomain-tài-khoản>.workers.dev`. Wrangler sẽ hiển thị URL thực tế sau khi triển khai.
+
+Triển khai Express và MySQL ở môi trường production trước, rồi cấu hình `NEXT_PUBLIC_API_URL` thành URL HTTPS của API, gồm đường dẫn `/v1/api`. Next.js đưa giá trị này vào bundle tại thời điểm build. Chỉ truyền URL công khai của API vào frontend. Giữ thông tin MySQL và JWT trong môi trường backend.
+
+```bash
+npm ci
+npx wrangler login
+NEXT_PUBLIC_API_URL=https://api.example.com/v1/api npm run cf:deploy
+```
+
+Thay URL ví dụ bằng URL API thực tế. Sau khi triển khai, mở đường dẫn `/login` trên URL Worker và kiểm tra đăng nhập bằng tài khoản kiểm thử.
+
 ## Các phân hệ chính
 
 - **`/`** — Trang chủ giới thiệu hệ sinh thái phong cách PowerSchool
